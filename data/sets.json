@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name_en": "Battle of Legends, Volume One",
+    "name_ua": "Битва легенд. Том перший"
+  },
+  {
+    "id": 2,
+    "name_en": "Battle of Legends, Volume Two",
+    "name_ua": "Битва легенд. Том другий"
+  },
+  {
+    "id": 3,
+    "name_en": "Cobble & Fog",
+    "name_ua": "Бруківка і туман"
+  },
+  {
+    "id": 4,
+    "name_en": "Robin Hood vs. Bigfoot",
+    "name_ua": "Робін Гуд проти Бігфута"
+  },
+  {
+    "id": 5,
+    "name_en": "Little Red Riding Hood vs. Beowulf",
+    "name_ua": "Червона Шапочка проти Беовульфа"
+  },
+  {
+    "id": 6,
+    "name_en": "Bruce Lee",
+    "name_ua": "Брюс Лі"
+  }
+]
