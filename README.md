@@ -50,4 +50,105 @@ User authentication, registration, and additional application features are plann
 
 ## Getting Started
 
-Setup and installation instructions will be added as the project configuration is finalized.
+### Prerequisites
+
+- Python (version specified in `.python-version`)
+- PostgreSQL
+- [`uv`](https://docs.astral.sh/uv/)
+- `git`
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/volodymyr-tyrskyi/Unmatched-APP.git
+cd Unmatched-APP
+```
+
+### 2. Install Dependencies
+
+`uv` will automatically create `.venv` and install project dependencies from `pyproject.toml` and `uv.lock`:
+
+```bash
+uv sync
+```
+
+### 3. Configure Environment Variables
+
+Copy the example environment file and fill in your local PostgreSQL credentials and secret key:
+
+```bash
+cp .env.example .env
+```
+
+Generate a `SECRET_KEY`:
+
+```bash
+uv run python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Update `.env` with your values:
+
+```env
+DEBUG=False
+ENVIRONMENT=development
+
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_USER=your_db_user
+DB_NAME=your_db_name
+DB_PASSWORD=your_db_password
+
+SECRET_KEY=your_generated_secret_key
+```
+
+### 4. Create the Database
+
+Make sure PostgreSQL is running, then connect to PostgreSQL as an administrator:
+
+```bash
+sudo -u postgres psql
+```
+
+Create a database user and database:
+
+```sql
+CREATE USER your_db_user WITH PASSWORD 'your_db_password';
+CREATE DATABASE your_db_name OWNER your_db_user;
+```
+
+Replace the credentials with the same values used in `.env`.
+
+Exit PostgreSQL:
+
+```sql
+\q
+```
+
+### 5. Run Database Migrations
+
+Apply Alembic migrations to create the database schema:
+
+```bash
+uv run alembic upgrade head
+```
+
+### 6. Seed Initial Data
+
+Populate the database from the JSON files in `data/`:
+
+```bash
+uv run python -m scripts.seed_heroes
+```
+
+The script skips records that already exist in the database, so running it again will not create duplicates.
+
+### 7. Start the Development Server
+
+```bash
+uv run uvicorn app.main:app --reload
+```
+
+Once running, the interactive API documentation is available at:
+
+- Swagger UI: `http://127.0.0.1:8000/docs`
+- ReDoc: `http://127.0.0.1:8000/redoc`
