@@ -15,8 +15,7 @@ class Settings(BaseSettings):
         env_file=".env",
         extra="ignore",
     )
-
-    SECRET_KEY: str = "0a68da165a7c433f653db91eeaff14bef0e727110f3ef0086749ec8e88f09120"
+    SECRET_KEY: str
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
